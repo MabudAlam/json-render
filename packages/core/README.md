@@ -128,14 +128,17 @@ export const catalog = defineCatalog(schema, {
 
 ### Generate AI Prompts
 
+`catalog.prompt()` preserves empty arrays and missing data instead of telling the model to invent records. Add sample-data guidance for apps that need generated demo content with `customRules`:
+
 ```typescript
 // Generate system prompt for AI
 const systemPrompt = catalog.prompt();
 
-// With custom rules
-const systemPrompt = catalog.prompt({
+// Customize the system message and add app-specific rules
+const dashboardPrompt = catalog.prompt({
   system: "You are a dashboard builder.",
   customRules: [
+    "Use realistic sample data when the user does not provide data.",
     "Always include a header",
     "Use Card components for grouping",
   ],

@@ -1103,7 +1103,7 @@ Note: state patches appear right after the elements that use them, so the UI fil
     'When content comes from the state model, use { "$state": "/some/path" } dynamic props to display it instead of hardcoding the same value in both state and props. The state model is the single source of truth.',
   );
   lines.push(
-    "Include realistic sample data in state. For blogs: 3-4 posts with titles, excerpts, authors, dates. For product lists: 3-5 items with names, prices, descriptions. Never leave arrays empty.",
+    "Populate state only with values provided by the user or the application. Preserve empty arrays and missing data; do not invent records to fill them.",
   );
   lines.push("");
   lines.push("DYNAMIC LISTS (repeat field):");

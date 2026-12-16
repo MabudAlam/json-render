@@ -175,10 +175,15 @@ interface SpecValidationResult<T> {
 
 ### Catalog Methods
 
+`catalog.prompt()` preserves empty arrays and missing data instead of telling the model to invent records. Add sample-data guidance for apps that need generated demo content with `customRules`:
+
 ```typescript
 // Generate AI system prompt
 const systemPrompt = catalog.prompt({
-  customRules: ["Always use Card as root element"],
+  customRules: [
+    "Use realistic sample data when the user does not provide data.",
+    "Always use Card as the root element.",
+  ],
 });
 
 // Validate a spec from AI
